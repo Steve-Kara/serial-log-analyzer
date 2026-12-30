@@ -6,6 +6,10 @@
 
 ## [Unreleased]
 
+### 新增
+
+- `--format` 参数支持 CSV 和 Markdown 报告，默认文本输出保持不变（[#3](https://github.com/Steve-Kara/serial-log-analyzer/issues/3)）
+
 ## [0.1.1] - 2026-10-06
 
 ### 新增

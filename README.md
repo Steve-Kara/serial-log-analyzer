@@ -43,7 +43,14 @@ type log.txt | sla -
 sla examples/sample.log --grep i2c
 ```
 
+用 `--format` 选择报告格式。默认的 `text` 适合在终端查看，`csv` 方便用表格软件对比，`md` 可以直接粘贴到 Markdown 报告中。
+三种格式都可以配合 `--grep` 使用。
+
 ## 示例输出
+
+### 文本（默认）
+
+`sla examples/sample.log` 和 `sla examples/sample.log --format text` 的输出相同。
 
 ```text
 串口日志汇总  examples/sample.log
@@ -63,6 +70,49 @@ sla examples/sample.log --grep i2c
   timeout after 3 retries   ×2
 ```
 
+### CSV
+
+`sla examples/sample.log --grep i2c --format csv` 每行输出一个统计项，时间跨度以秒为单位。
+
+```csv
+"类别","项目","值"
+"日志","来源","examples/sample.log"
+"日志","筛选","i2c"
+"汇总","总行数","3"
+"汇总","已解析","3"
+"汇总","无法解析","0"
+"时间","开始","00:00:02.100"
+"时间","结束","00:00:03.500"
+"时间","跨度（秒）","1.400"
+"级别","WARN","1"
+"级别","ERROR","2"
+"高频错误","timeout after 3 retries","2"
+```
+
+文件路径、筛选条件和错误消息如果以 `=`、`+`、`-` 或 `@` 开头，CSV 会在前面加一个单引号，以免表格软件把它们当作公式。
+
+### Markdown
+
+`sla examples/sample.log --grep i2c --format md` 输出同一组统计项。
+
+```markdown
+## 串口日志汇总
+
+| 类别 | 项目 | 值 |
+| --- | --- | --- |
+| 日志 | 来源 | examples/sample.log |
+| 日志 | 筛选 | i2c |
+| 汇总 | 总行数 | 3 |
+| 汇总 | 已解析 | 3 |
+| 汇总 | 无法解析 | 0 |
+| 时间 | 开始 | 00:00:02.100 |
+| 时间 | 结束 | 00:00:03.500 |
+| 时间 | 跨度（秒） | 1.400 |
+| 级别 | WARN | 1 |
+| 级别 | ERROR | 2 |
+| 高频错误 | timeout after 3 retries | 2 |
+```
+
 ## 日志格式
 
 ```text
@@ -79,7 +129,7 @@ pytest            # 跑测试
 ## 路线图
 
 - [ ] 支持自定义时间戳格式（有些固件用 `tick` 而不是时钟）
-- [ ] 导出 CSV / Markdown 报告
+- [x] 导出 CSV / Markdown 报告
 - [x] `--grep` 过滤关键字
 - [ ] 自动识别常见的 FreeRTOS / HAL 错误码
 - [ ] 过滤「与主程序无关」的报错，不计入统计
